@@ -6,7 +6,7 @@ Equipo: Miguel, Brian, Jeremy y Cristopher.
 
 ## Estado actual al 28 de noviembre de 2026
 
-Revisión del trabajo local sobre `main` (`04b4daf)), comparado con el [enunciado del Proyecto III](Proyecto%20%23%203%20Minera%20de%20Datos.pdf). Los porcentajes corresponden a la rúbrica.
+Revisión del trabajo local sobre `main`, actualizado al commit `2f79e6d`, comparado con el [enunciado del Proyecto III](Proyecto%20%23%203%20Minera%20de%20Datos.pdf). Los porcentajes corresponden a la rúbrica. La aceptación del criterio cronológico se registró con la confirmación del profesor compartida por Brian el 28 de noviembre.
 
 La última revisión del notebook guardado encontró 31 celdas de código con registro de ejecución y sin errores guardados. Los conteos de la tabla comparativa final coinciden con el CSV de predicciones.
 
@@ -14,7 +14,7 @@ La última revisión del notebook guardado encontró 31 celdas de código con re
 | --- | --- | --- | --- |
 | Pregunta de negocio y EDA, parte de Fase I (10 %) | Brian | Completado | Completos. Pregunta de recompra al mes siguiente vinculada al KPI-04. Perfil de 2.240 líneas, 412 facturas y 59 clientes, revisión de calidad, atípicos y correlaciones, y cuatro figuras de EDA. |
 | Ingeniería y preparación, resto de Fase I | Brian y Jeremy | Completado | Completos. [Tabla cliente-mes](resultados/tablas/cliente_mes.csv) con 405 casos y 40 recompras, diccionario y controles de trazabilidad. Pipelines con imputación, codificación de país y escalado para logística. División por mes del resultado, con 325 casos de desarrollo y 80 de prueba. |
-| Estratificación solicitada en la Fase I | Equipo, con Jeremy | Sin terminar | Faltantes. El PDF pide estratificar si hay desbalance. El notebook usa un corte cronológico para representar predicciones futuras y conservar los meses completos. Los pesos de clase son parte del ajuste y la proporción de positivos varía por año. Falta confirmar con el profesor si acepta esta justificación. Los resultados de 2013 se usaron para la comparación final y quedaron fuera del ajuste. |
+| Criterio de partición frente al requisito de estratificación de la Fase I | Equipo, con Jeremy | Resuelto. Corte cronológico aceptado por el profesor | Brian compartió la confirmación del profesor, quien aceptó la separación cronológica con su justificación técnica. Se conserva el corte por meses para evaluar predicciones futuras, con desarrollo 2009–2012 y prueba 2013. Los pesos de clase son parte del ajuste y la proporción de positivos varía por año. Los resultados de 2013 se usaron para la comparación final y quedaron fuera del ajuste. |
 | Ratificación de la pregunta | Equipo | Sin terminar | Faltantes. Hay una pregunta implementada, pero todavía no consta su ratificación por los cuatro integrantes. |
 | Fase II. Modelado y entrenamiento (30 %) | Jeremy | Completado | Completos. Logística y árbol ajustados con tres bloques temporales de validación y comparados con una referencia mayoritaria. F1 positivo de validación de 0,3048 y 0,5484, respectivamente. Umbrales fijados en 0,10 y 0,50. El AUC anual de 2012 queda indefinido porque hubo cero recompras. [Protocolo](resultados/tablas/fase2_protocolo.json) · [Resumen de validación](resultados/tablas/fase2_resumen_validacion.csv). |
 | Reproducibilidad de la entrega | Equipo | Verificada para las fases I a III | La ejecución en copia temporal reprodujo 16 CSV y generó 10 figuras con las dependencias instaladas. El README y el protocolo coinciden en Python 3.13.17. Queda alinear la guía de ejecución con el notebook, que incluye `%pip install matplotlib` entre las celdas de análisis. |
@@ -118,6 +118,13 @@ Si el equipo prefiere una decisión de planificación financiera, otra pregunta 
 
 ### Parte 2 · Diseño de la prueba y entrenamiento
 
+**Aceptación del criterio temporal.** El profesor confirmó a Brian que acepta el
+corte cronológico con su justificación técnica. La decisión se registró el
+28 de noviembre de 2026 a partir de la captura de la conversación compartida
+por Brian. Queda resuelto el pendiente académico sobre el uso de este esquema
+frente al requisito de estratificación del PDF. Se conserva desarrollo
+2009–2012, prueba 2013 y validación temporal dentro de desarrollo.
+
 **Jeremy lidera y Brian revisa las fechas.** Registrar el protocolo antes de comparar resultados. La propuesta reserva los desenlaces de enero a diciembre de 2013 para prueba y usa los anteriores para desarrollo. La tabla de la Fase I contiene 80 casos con resultado en 2013 y siete positivos. Mantener reservadas para el final las predicciones y métricas de 2013.
 
 | Elemento | Cómo debe quedar explicado en el notebook |
@@ -169,7 +176,7 @@ El enunciado del proyecto, en sus fases I a IV y rúbrica, define los requisitos
 
 ## Entregables y criterios de cierre
 
-- **Notebook reproducible.** Usar pandas, NumPy, Matplotlib o Seaborn y scikit-learn. Documentar en Markdown el objetivo, EDA, limpieza, ingeniería de variables, partición, modelos y conclusiones. Fijar la semilla, estratificar si hay desbalance según el enunciado y ajustar las transformaciones y los hiperparámetros con entrenamiento. La aceptación de la partición cronológica está pendiente de confirmación.
+- **Notebook reproducible.** Usar pandas, NumPy, Matplotlib o Seaborn y scikit-learn. Documentar en Markdown el objetivo, EDA, limpieza, ingeniería de variables, partición, modelos y conclusiones. Fijar la semilla y ajustar las transformaciones y los hiperparámetros con entrenamiento. El profesor aceptó la partición cronológica con su justificación para este proyecto, según la confirmación compartida por Brian y registrada el 28 de noviembre.
 - **Comparación sobre prueba independiente.** En clasificación, incluir matriz de confusión, exactitud y curva ROC/AUC. Si hay desbalance, añadir precisión, recall y F1 para interpretar la clase minoritaria. En regresión, incluir RMSE, MAE y R². Justificar el modelo elegido y mostrar la importancia de sus variables.
 - **Presentación ejecutiva.** Apuntar a 12 láminas dentro del límite indicado de 12 a 15. Explicar el impacto de las métricas para Grupo Innova S.A. y sustentar tres decisiones concretas. Ensayar 20 minutos de exposición y 5 de preguntas técnicas individuales.
 - **Rúbrica completa compartida el 23 de noviembre.** EDA y preparación 10 %, modelado y entrenamiento 30 %, evaluación y selección 20 %, impacto y recomendaciones 10 %, defensa oral y dominio individual 30 %. La defensa dura 20 minutos de exposición y 5 de preguntas individuales. El enunciado también evalúa la participación individual y la colaboración con el equipo. En el reparto vigente, Jeremy implementa la codificación, el escalado y la partición dentro de su flujo de entrenamiento. Esos requisitos completan la Fase I del enunciado junto con el EDA y la ingeniería de variables de Brian.
@@ -223,6 +230,8 @@ Matplotlib que ya existía.
 | 2026-11-23 | Guía de ejecución para el equipo | README ampliado con selección del kernel, extensiones Python y Jupyter, instalación de dependencias por entorno y ejecución mediante Restart y Run All. Se documentaron los errores de biblioteca ausente y variable sin definir observados durante la ejecución de Brian. | Cada integrante prepara su entorno y ejecuta el notebook desde el principio antes de continuar su fase. |
 | 2026-11-24 | Fase II de Jeremy | Intercambio con Miguel registrado en el reparto vigente. Partición temporal, pipelines, referencia y dos algoritmos ajustados con validación 2010–2012; 2013 reservado. Se ejecutaron las 21 celdas de código de las fases I y II y se generaron dos figuras y ocho archivos de control/validación. | Miguel continúa la Fase III: comparación en prueba, errores e importancia. Cristopher prepara la interpretación ejecutiva. |
 | 2026-11-27 | Revisión del proyecto | Se contrastaron los commits, el PDF y los archivos de salida. Se identificaron la comprobación de estratificación pendiente, las discrepancias de ejecución y la ausencia de resultados finales de prueba y presentación. | Confirmar el protocolo y completar la evaluación de 2013. |
+| 2026-11-28 | Fase III de Miguel | Se incorporó el commit `2f79e6d`, con la comparación final sobre los casos de 2013, curvas ROC, matrices de confusión, predicciones, importancia de variables y el enunciado PDF. La copia local se actualizó conservando los tres resultados de Fase II que Brian tenía modificados. | Cristopher continúa con las recomendaciones y la presentación. El equipo prepara la defensa. |
+| 2026-11-28 | Confirmación del profesor compartida por Brian | El profesor aceptó la separación cronológica con su justificación técnica en la conversación compartida por Brian. Se cerró el pendiente sobre el requisito de estratificación en el estado actual y se documentó el criterio en el README. | Conservar la justificación de predicción de meses futuros en el notebook y la defensa. Continuar con la Fase IV y el ensayo. |
 | 2026-11-28 | Fase III · Miguel | Se completaron y reprodujeron la comparación de 2013, las figuras, las exportaciones, la selección de la regresión logística y su interpretación por permutación. | Entregar los resultados a Cristopher para la Fase IV y preparar la defensa del equipo. |
 
 Durante el trabajo de Brian se corrigió el correo de autor y committer de cinco commits para usar su dirección privada de GitHub después del rechazo GH007.

@@ -18,7 +18,7 @@ Proyecto3-mineria-datos/
 ```
 
 - `data/` contiene el CSV recibido del workshop 4.
-- `notebooks/proyecto_3.ipynb` contiene la introducción y la Fase I de Brian, con el EDA y la construcción de la tabla cliente-mes, y la Fase II de Jeremy, con partición y entrenamiento. Miguel y Cristopher incorporarán las fases III y IV al mismo notebook. Antes de entregar, debe poder ejecutarse de principio a fin usando el CSV de entrada.
+- `notebooks/proyecto_3.ipynb` contiene la introducción, la Fase I de Brian con el EDA y la tabla cliente-mes, la Fase II de Jeremy con partición y entrenamiento y la Fase III de Miguel con evaluación, selección e importancia. Cristopher incorporará la Fase IV. Antes de entregar, debe poder ejecutarse de principio a fin usando el CSV de entrada.
 - `resultados/figuras/` y `resultados/tablas/` reúnen las exportaciones del notebook, como gráficos de evaluación, importancia de variables y la comparación de modelos en prueba.
 - `presentacion/` guarda las diapositivas y el guion de defensa. La presentación utiliza los resultados exportados desde el notebook.
 - `agentes.md` registra localmente las decisiones, las tareas y el avance de cada integrante.
@@ -140,6 +140,13 @@ codifica sin imponer orden y admite categorías nuevas; las numéricas se imputa
 si aparece un faltante y se estandarizan para logística. El árbol utiliza su
 escala original. Se conserva el orden cronológico ante el desbalance y se
 comparan pesos de clase calculados exclusivamente con entrenamiento.
+
+**Criterio aceptado por el profesor.** En la conversación compartida por Brian,
+el profesor aceptó mantener la separación cronológica con su justificación
+técnica. Esta confirmación se registró el 28 de noviembre de 2026. Se conserva
+desarrollo con resultados de 2009–2012 y prueba de 2013, junto con la validación
+temporal. La justificación es evaluar predicciones de meses futuros usando la
+información disponible al cierre de cada mes.
 
 Se fijaron logística con `C=1`, sin pesos, y umbral `0.1`; árbol con profundidad
 máxima `2`, mínimo `10` casos por hoja, sin pesos, y umbral `0.5`. En validación
