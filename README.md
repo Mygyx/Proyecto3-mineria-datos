@@ -18,7 +18,7 @@ Proyecto3-mineria-datos/
 ```
 
 - `data/` contiene el CSV recibido del workshop 4.
-- `notebooks/proyecto_3.ipynb` contiene la introducción, la Fase I de Brian con el EDA y la tabla cliente-mes, la Fase II de Jeremy con partición y entrenamiento y la Fase III de Miguel con evaluación, selección e importancia. Cristopher incorporará la Fase IV. Antes de entregar, debe poder ejecutarse de principio a fin usando el CSV de entrada.
+- `notebooks/proyecto_3.ipynb` contiene la introducción, la Fase I de Brian con el EDA y la tabla cliente-mes, la Fase II de Jeremy con partición y entrenamiento, la Fase III de Miguel con evaluación e importancia de variables y la Fase IV de Cristopher con impacto operativo y recomendaciones. Antes de entregar, debe poder ejecutarse de principio a fin usando el CSV de entrada.
 - `resultados/figuras/` y `resultados/tablas/` reúnen las exportaciones del notebook, como gráficos de evaluación, importancia de variables y la comparación de modelos en prueba.
 - `presentacion/` guarda las diapositivas y el guion de defensa. La presentación utiliza los resultados exportados desde el notebook.
 - `agentes.md` registra localmente las decisiones, las tareas y el avance de cada integrante.
@@ -65,7 +65,7 @@ Brian y Miguel intercambiaron sus fases el 23 de noviembre de 2026. Jeremy y Mig
 1. Preparar el entorno según las instrucciones siguientes y abrir [notebooks/proyecto_3.ipynb](notebooks/proyecto_3.ipynb) en Jupyter o Colab. Se necesitan pandas, NumPy, Matplotlib 3.10 o posterior y scikit-learn 1.4 o posterior.
 2. Conservar el CSV en `data/data_process.csv`. En Colab, crear la carpeta `data` en el directorio de trabajo y subir allí el CSV. Si se descarga el repositorio completo, ejecutar desde su raíz o desde `notebooks/`.
 3. Revisar la celda de configuración. `ULTIMO_MES_RESULTADO_COMPLETO` vale `2013-12`. Se adopta el historial cerrado de la práctica tras conciliar las 2.240 líneas y los importes de las 412 facturas con las exportaciones originales del Lab 4. Diciembre tiene siete facturas por 38,62 UM, coincidentes con el Data Warehouse del Proyecto II.
-4. Usar **Restart → Run All**. El notebook comprueba claves, importes, etiquetas y que los predictores se puedan reconstruir usando solo ventas conocidas al cierre. Después entrena los modelos y genera la evaluación de 2013, las tablas y las figuras de las fases I a III. La Fase IV de negocio continúa pendiente.
+4. Usar **Restart → Run All**. El notebook comprueba claves, importes, etiquetas y que los predictores se puedan reconstruir usando solo ventas conocidas al cierre. Después entrena los modelos y genera la evaluación de 2013, las tablas y las figuras de las fases I a III. La Fase IV interpreta esos resultados en celdas Markdown.
 
 ### Preparar Python en cada computadora
 
@@ -114,7 +114,7 @@ Se ejecutaron las **30 celdas de código de las fases I a III desde un kernel nu
 
 La tabla cliente-mes mantuvo 405 casos y 40 recompras. En los 80 casos de prueba, la logística mantuvo F1 de 0,40, seis recompras detectadas, una perdida y 17 falsas alarmas. El entorno usado fue Python 3.13.12, pandas 3.1.2, NumPy 2.5.5, Matplotlib 3.11.2 y scikit-learn 1.9.1.
 
-Esta comprobación cubre las fases implementadas. Todavía faltan la Fase IV de negocio, las diapositivas y la preparación de la defensa. La pregunta de recompra ya está implementada; queda registrar el acuerdo del equipo sobre su alcance.
+Esta comprobación cubre el código de las fases I a III. El notebook ya incluye el análisis y las tres recomendaciones de la Fase IV. Quedan pendientes las diapositivas, la preparación de la defensa y el registro del acuerdo del equipo sobre el alcance de la pregunta de recompra.
 
 ### Resultados de la Fase I
 
