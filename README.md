@@ -49,7 +49,7 @@ Para calcular los KPI-01 a KPI-07 con `data_process.csv`, las columnas candidata
 
 ## Pregunta desarrollada y reparto actual
 
-La Fase I desarrolla la propuesta del **KPI-04 de retención**. Al cierre de un mes, ¿qué clientes que compraron ese mes volverán a comprar el siguiente? Cada ejemplo representa un cliente comprador y un mes de corte. `RecompraMesSiguiente` vale 1 si compra durante el mes calendario siguiente y 0 si ese mes es observable y no compra. El equipo debe ratificar esta pregunta antes del entrenamiento.
+El proyecto desarrolla la pregunta del **KPI-04 de retención**: al cierre de un mes, ¿qué clientes que compraron ese mes volverán a comprar el siguiente? Cada ejemplo representa un cliente comprador y un mes de corte. `RecompraMesSiguiente` vale 1 si compra durante el mes calendario siguiente y 0 si ese mes es observable y no compra. Esta pregunta ya está implementada en las fases I a III. Falta registrar el acuerdo de los cuatro integrantes sobre su alcance para la defensa.
 
 | Integrante | Trabajo del Proyecto III |
 | --- | --- |
@@ -60,12 +60,12 @@ La Fase I desarrolla la propuesta del **KPI-04 de retención**. Al cierre de un 
 
 Brian y Miguel intercambiaron sus fases el 23 de noviembre de 2026. Jeremy y Miguel intercambiaron las fases II y III el 24 de noviembre de 2026. La tabla anterior de KPIs conserva los responsables del Proyecto II.
 
-## Ejecutar la Fase I
+## Ejecutar el notebook completo
 
-1. Abrir [notebooks/proyecto_3.ipynb](notebooks/proyecto_3.ipynb) en Jupyter o Colab con Python 3 y las bibliotecas pandas, NumPy, Matplotlib 3.10 o posterior y scikit-learn 1.4 o posterior. La ejecución local se comprobó con Matplotlib 3.11.2.
+1. Preparar el entorno según las instrucciones siguientes y abrir [notebooks/proyecto_3.ipynb](notebooks/proyecto_3.ipynb) en Jupyter o Colab. Se necesitan pandas, NumPy, Matplotlib 3.10 o posterior y scikit-learn 1.4 o posterior.
 2. Conservar el CSV en `data/data_process.csv`. En Colab, crear la carpeta `data` en el directorio de trabajo y subir allí el CSV. Si se descarga el repositorio completo, ejecutar desde su raíz o desde `notebooks/`.
 3. Revisar la celda de configuración. `ULTIMO_MES_RESULTADO_COMPLETO` vale `2013-12`. Se adopta el historial cerrado de la práctica tras conciliar las 2.240 líneas y los importes de las 412 facturas con las exportaciones originales del Lab 4. Diciembre tiene siete facturas por 38,62 UM, coincidentes con el Data Warehouse del Proyecto II.
-4. Ejecutar todas las celdas en orden. El notebook comprueba claves, importes, etiquetas y que los predictores se puedan reconstruir usando solo ventas conocidas al cierre. Exporta las tablas y las gráficas del EDA.
+4. Usar **Restart → Run All**. El notebook comprueba claves, importes, etiquetas y que los predictores se puedan reconstruir usando solo ventas conocidas al cierre. Después entrena los modelos y genera la evaluación de 2013, las tablas y las figuras de las fases I a III. La Fase IV de negocio continúa pendiente.
 
 ### Preparar Python en cada computadora
 
@@ -74,9 +74,16 @@ GitHub comparte el código, los datos y las salidas guardadas del notebook. Las 
 En VS Code o Antigravity:
 
 1. Instalar o habilitar las extensiones **Python** y **Jupyter** si el editor las solicita al abrir el notebook.
-2. Pulsar **Select Kernel**, elegir **Python Environments** y seleccionar el Python que se utilizará para el proyecto.
-3. Si aparece una solicitud para instalar **ipykernel**, aceptar la instalación y esperar a que termine. Este paquete permite ejecutar Python como kernel del notebook.
-4. Si falta alguna biblioteca, agregar una celda de código de preparación y ejecutar:
+2. Usar un entorno virtual **`.venv`** para el proyecto. Si todavía no existe, abrir la paleta con **Ctrl+Shift+P**, elegir **Python: Create Environment → Venv** y seleccionar Python 3.13 como base. El editor muestra la ubicación del entorno creado.
+3. Instalar las dependencias una sola vez en ese entorno. Si `.venv` está en la carpeta actual de la terminal de PowerShell, ejecutar:
+
+   ```powershell
+   .\.venv\Scripts\python.exe -m pip install ipykernel pandas numpy "matplotlib>=3.10" "scikit-learn>=1.4,<2"
+   ```
+
+   Si el entorno está en otra carpeta, usar la ruta de su `Scripts/python.exe`. `ipykernel` permite ejecutar Python como kernel del notebook. Algunas instalaciones administradas por `uv` bloquean instalar paquetes en el Python global; en ese caso, instalar en `.venv` como se indica aquí.
+
+4. Pulsar el nombre del kernel arriba a la derecha del notebook, elegir **Select Another Kernel → Python Environments** y seleccionar **`.venv`**. Si no aparece, actualizar la lista o volver a abrir el editor. Con un kernel que ya tenga `ipykernel`, también se pueden instalar las bibliotecas desde una celda temporal al principio del notebook:
 
    ```python
    %pip install pandas numpy "matplotlib>=3.10" "scikit-learn>=1.4,<2"
@@ -86,7 +93,7 @@ En VS Code o Antigravity:
 
 5. Cuando termine la instalación, pulsar **Restart**, confirmar si se solicita y después **Run All**.
 
-La celda de instalación sirve para preparar el entorno cuando faltan paquetes. Las instrucciones para preparar cada equipo están en este README y el código del análisis comienza con la carga del CSV.
+Las instrucciones de instalación se conservan en este README. El notebook de análisis no instala paquetes al ejecutarse. Si se agrega una celda temporal de preparación, retirarla después de instalar. Cada integrante prepara su propio entorno; la carpeta `.venv` no se comparte mediante Git.
 
 ### Ejecutar las celdas en orden
 
@@ -95,11 +102,19 @@ Al abrir una sesión nueva, usar **Run All** para cargar el CSV, construir las t
 | Aviso o error | Qué hacer |
 | --- | --- |
 | `Select Kernel` pide extensiones | Instalar o habilitar Python y Jupyter. Luego seleccionar un entorno de Python. |
-| Se solicita `ipykernel` | Instalarlo en el Python seleccionado y esperar a que el kernel esté disponible. |
-| `ModuleNotFoundError: No module named 'matplotlib'` | Ejecutar la celda de instalación anterior, reiniciar el kernel y usar **Run All**. |
+| Se solicita `ipykernel` o el botón Install no funciona | Preparar `.venv` e instalar `ipykernel` desde la terminal con la instrucción anterior; después seleccionar ese entorno como kernel. |
+| `ModuleNotFoundError: No module named 'matplotlib'` | Instalar las dependencias en el entorno seleccionado, reiniciar el kernel y usar **Run All**. |
 | `NameError: name 'resumen_mensual' is not defined` | Ejecutar **Run All** desde el principio para crear las variables antes de dibujar las gráficas. |
 
 En **Google Colab**, abrir el notebook, colocar el CSV en `data/data_process.csv` y ejecutar todas las celdas desde el principio. Si falta una biblioteca, la misma instrucción `%pip` permite instalarla en la sesión de Colab. La preparación de Colab corresponde a su entorno remoto y cada computadora local utiliza su propio entorno.
+
+### Verificación del 4 de diciembre de 2026
+
+Se ejecutaron las **30 celdas de código de las fases I a III desde un kernel nuevo**, en una copia temporal que contenía únicamente el notebook y los datos de entrada. No hubo errores. Se generaron **16 CSV y 10 figuras**; los 16 CSV coincidieron con las tablas guardadas, dentro de la tolerancia numérica de comparación. Se conservaron los archivos de datos y resultados del repositorio.
+
+La tabla cliente-mes mantuvo 405 casos y 40 recompras. En los 80 casos de prueba, la logística mantuvo F1 de 0,40, seis recompras detectadas, una perdida y 17 falsas alarmas. El entorno usado fue Python 3.13.12, pandas 3.1.2, NumPy 2.5.5, Matplotlib 3.11.2 y scikit-learn 1.9.1.
+
+Esta comprobación cubre las fases implementadas. Todavía faltan la Fase IV de negocio, las diapositivas y la preparación de la defensa. La pregunta de recompra ya está implementada; queda registrar el acuerdo del equipo sobre su alcance.
 
 ### Resultados de la Fase I
 
@@ -107,7 +122,7 @@ Se generan **405 filas y 13 columnas**, con 40 recompras. Hay 325 casos anterior
 
 El CSV del workshop conserva sus bytes originales. Las exportaciones derivadas se guardan en `resultados/`. El último mes de corte es noviembre de 2013 y su resultado se observa en diciembre de 2013. Los compradores de diciembre requerirían observar enero de 2014 para construir otra cohorte supervisada. La tabla derivada incluye las etiquetas de 2013 para la evaluación final, que Jeremy y Miguel deben reservar al definir el protocolo de prueba.
 
-Se ejecutaron las **13 celdas de código de la Fase I**, incluidas las gráficas, y se revisaron visualmente las cuatro figuras. Las salidas están guardadas dentro del notebook. Las imágenes exportadas son [compras mensuales](resultados/figuras/eda_compras_mensuales.png), [retención mensual](resultados/figuras/eda_retencion_mensual.png), [atípicos](resultados/figuras/eda_atipicos_cliente_mes.png) y [correlaciones](resultados/figuras/eda_correlaciones_cliente_mes.png). El notebook incluye las conclusiones del EDA y el ejemplo rastreable que Brian puede explicar en la defensa. Jeremy completó la partición, el preprocesamiento y el entrenamiento de la Fase II; Miguel continúa con la evaluación y Cristopher con las recomendaciones y la presentación.
+La Fase I contiene **13 celdas de código de análisis**, incluidas las gráficas. Las salidas están guardadas dentro del notebook. Las imágenes exportadas son [compras mensuales](resultados/figuras/eda_compras_mensuales.png), [retención mensual](resultados/figuras/eda_retencion_mensual.png), [atípicos](resultados/figuras/eda_atipicos_cliente_mes.png) y [correlaciones](resultados/figuras/eda_correlaciones_cliente_mes.png). El notebook incluye las conclusiones del EDA y el ejemplo rastreable que Brian puede explicar en la defensa. Jeremy completó la Fase II y Miguel completó la Fase III. Cristopher continúa con las recomendaciones y la presentación.
 
 
 ## Fase II de Jeremy: preparación y entrenamiento
@@ -169,7 +184,7 @@ corresponden a Miguel sobre los casos reservados de 2013.
 | `figuras/fase2_particion_temporal.png` | Separación cronológica de los bloques. |
 | `figuras/fase2_ajuste_umbrales.png` | Relación entre umbral y F1 de validación para cada configuración elegida. |
 
-La ejecución se verificó con Python 3.13.17, pandas 3.1.1, NumPy 2.5.5,
-Matplotlib 3.11.2 y scikit-learn 1.9.1. La Fase II deja reservadas las
-predicciones y métricas de prueba de 2013, las importancias y las decisiones de
-negocio para las fases siguientes.
+La Fase II deja los modelos y umbrales fijados para la evaluación de la Fase III,
+ya implementada por Miguel. Las versiones de cada ejecución se registran en
+`resultados/tablas/fase2_protocolo.json`. Las decisiones de negocio y las
+diapositivas corresponden a la Fase IV de Cristopher.
